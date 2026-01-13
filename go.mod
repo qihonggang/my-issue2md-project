@@ -1,3 +1,3 @@
-module github.com/bigwhite/issue2md
+module github.com/qihonggang/issue2md
 
-go 1.25.4
+go 1.24
