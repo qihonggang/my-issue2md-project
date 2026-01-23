@@ -1,6 +1,6 @@
 # Makefile for issue2md
 
-.PHONY: all build test lint clean integration install help
+.PHONY: all build web test lint clean integration install help run-web
 
 # Variables
 BINARY_NAME=issue2md
@@ -16,6 +16,17 @@ build:
 	@echo "Building $(BINARY_NAME)..."
 	@mkdir -p $(BUILD_DIR)
 	$(GO) build $(GOFLAGS) -o $(BUILD_DIR)/$(BINARY_NAME) ./cmd/issue2md
+
+# Build the web server binary
+web:
+	@echo "Building $(BINARY_NAME)-web..."
+	@mkdir -p $(BUILD_DIR)
+	$(GO) build $(GOFLAGS) -o $(BUILD_DIR)/$(BINARY_NAME)-web ./cmd/issue2md-web
+
+# Run the web server
+run-web: web
+	@echo "Starting web server..."
+	./$(BUILD_DIR)/$(BINARY_NAME)-web
 
 # Run tests
 test:
@@ -68,7 +79,9 @@ check: test lint fmt-check
 help:
 	@echo "Available targets:"
 	@echo "  all         - Build the binary (default)"
-	@echo "  build       - Build the binary"
+	@echo "  build       - Build the CLI binary"
+	@echo "  web         - Build the web server binary"
+	@echo "  run-web     - Build and run the web server"
 	@echo "  test        - Run unit tests"
 	@echo "  integration - Run integration tests"
 	@echo "  lint        - Run linters"
